@@ -3,7 +3,9 @@ name: link-check
 on:
   push:
     branches: [main]
-    paths: ['**/*.md']
+    paths: ['**/*.md', '.lychee.toml', '.github/workflows/link-check.yml']
+  pull_request:
+    paths: ['**/*.md', '.lychee.toml', '.github/workflows/link-check.yml']
   schedule:
     - cron: '0 5 * * 1'
   workflow_dispatch:

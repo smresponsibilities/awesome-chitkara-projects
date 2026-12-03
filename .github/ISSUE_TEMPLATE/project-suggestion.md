@@ -1,21 +1,23 @@
 ---
-name: "Suggest a project"
-about: "Propose a project for the list, or a new category"
-title: "Suggest project: <Project Name>"
+name: Suggest a project
+about: Recommend a Chitkara project or request help with your first contribution
+title: "Suggest project: "
 labels: ["suggestion"]
 assignees: []
 ---
 
-**Project name:**
+**Project name and public repository URL:**
 
-**Repository URL:** <!-- must be public -->
+**Creator's Chitkara affiliation (student, alumni, faculty):**
 
-**Category:** <!-- Web Apps, Mobile Apps, AI & Machine Learning, ... or propose a new one -->
+**Category:**
 
-**Description (one line, for the list):**
+**One-sentence description:**
 
-**Affiliation:** <!-- e.g. B.Tech CSE, Rajpura, Batch 2026 / alumni / faculty -->
+**Setup instructions, public demo or release:**
 
-**Why it is awesome:** <!-- objective reasons; what would a junior learn from it -->
+**Why would another student find it useful?**
 
-<!-- Pull requests are the preferred path for additions — this issue template is for discussion first or when you cannot open a PR. -->
+**If recommending another creator's work, do you have their consent?**
+
+<!-- Please do not include student IDs, roll numbers, private contact details or credentials. -->
