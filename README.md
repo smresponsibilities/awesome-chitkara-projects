@@ -26,7 +26,7 @@ Explore real projects, learn from their source code, and discover fellow builder
 
 ## Contributing
 
-Build something useful? Read the [contribution guidelines](CONTRIBUTING.md) to submit it. Original coursework, hackathon projects, research software and working prototypes are welcome; no minimum star count or prior open-source experience is required. New categories are added when qualifying projects are submitted.
+Build something useful? Read the the contribution guidelines linked above to submit it. Original coursework, hackathon projects, research software and working prototypes are welcome; no minimum star count or prior open-source experience is required. New categories are added when qualifying projects are submitted.
 
 ## Footnotes
 
