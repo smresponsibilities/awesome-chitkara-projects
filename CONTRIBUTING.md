@@ -58,13 +58,19 @@ Entries must have a direct repository link, a concise objective description begi
 
 One project per ordinary submission PR. Maintainers may group housekeeping changes or initial catalog setup in a separate clearly labeled PR. Maintainer-owned projects follow the same eligibility and evidence requirements as all other projects; invite independent review of these entries.
 
-Maintainers check the repository, affiliation, setup instructions, entry format and duplicate links. Running the project is preferred where practical; a documented public demo or release can support the review. Automated checks cover formatting and links, not affiliation, originality or runtime correctness.
+Maintainers check the repository, affiliation, setup instructions, entry format and duplicate links. Reviewers should be able to explain what makes each project worth recommending, rather than accepting every eligible repository. Running the project is preferred where practical; a documented public demo or release can support the review. Automated checks cover formatting and links, not affiliation, originality or runtime correctness.
 
 - Run `npx --yes awesome-lint README.md` locally if you have Node.js installed.
 - GitHub Actions runs awesome-lint on pushes to main and pull requests.
 - The link checker runs on pull requests, Markdown changes to main and a weekly schedule. Transient outages require human review before removing an entry.
 
 New entries normally receive a 48-hour review window; allow several days for a response. Maintenance fixes can be handled sooner. If a project becomes unavailable or an author wants it removed, open an issue or a removal PR. A complete, usable project is not removed simply because it has no recent commits.
+
+## Maintainer baseline
+
+Follow the [Awesome manifesto](https://github.com/sindresorhus/awesome/blob/main/awesome.md) and [list guidelines](https://github.com/sindresorhus/awesome/blob/main/pull_request_template.md): keep the scope concise, the contents first, entry descriptions consistent, the unmodified Awesome badge visible, and the index manually curated. Keep empty sections, CI badges and promotional claims out of the README.
+
+Before considering upstream inclusion, build a genuinely community-curated list with independent human review, check for existing lists, allow at least 30 days from the initial public launch, and satisfy the upstream requirements in full. A passing lint check alone does not establish eligibility or endorsement.
 
 ## After your project is listed
 
