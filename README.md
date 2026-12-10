@@ -68,7 +68,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Cloud & DevOps
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [raven](https://github.com/rvnhq/raven) - Self-hosted server monitoring and centralized logging with a Rust agent.
 
 ## AI & Machine Learning
 
