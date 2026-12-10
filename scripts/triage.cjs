@@ -1,6 +1,7 @@
 "use strict";
 const {catalog,intake,metadataAdvice,qualityAdvice}=require("./catalog-rules.cjs");
 const fs=require("node:fs");
+const {feedback,currentDiagnostics}=require("./intake-feedback.cjs");
 const categories=require("../.github/categories.json");
 const labelConfig=require("../.github/labels.json");
 module.exports=async function({github,context,core,catalogText}){
@@ -45,9 +46,15 @@ module.exports=async function({github,context,core,catalogText}){
       else if(index.entries.some(e=>e.key===result.url.key))errors.push("CAT004: This repository is already listed. Request a correction instead of adding a duplicate.");
     }catch(e){warnings.push("The current directory could not be checked. A maintainer must check for duplicates.")}
   }
+  const diagnostics=pr?await currentDiagnostics(github,scope,pr,categories):{status:"not-applicable",errors:[]};
+  // Recompute exact current errors from trusted rules, not untrusted run logs.
+  for(const e of diagnostics.errors){
+    if(!errors.includes(e.message))errors.push(e.message);
+  }
   const validation=context.payload.validation_conclusion;
   if(pr&&validation!=="success"){
-    if(validation==="failure")errors.push("PR009: The read-only catalog validation failed. Open the Checks tab for the exact error and fix it before review.");
+    if(validation==="failure"&&(!diagnostics.errors.length||diagnostics.status!=="verified"))errors.push("PR009: The read-only catalog validation failed. Open the Checks tab for the exact error and fix it before review.");
+    else if(validation==="failure")warnings.push("The recorded catalog validation failed; address the current errors and re-run the checks.");
     else warnings.push("No successful catalog validation was supplied to this intake. Check the current PR checks before review.");
   }
   const request=(result.fields["Exception context"]||"").trim();
@@ -95,7 +102,7 @@ module.exports=async function({github,context,core,catalogText}){
   }
   await github.rest.issues.addLabels({...scopeItem,labels});
   const marker="<!-- awesome-intake:v1 -->";
-  const message=[marker,"### Submission intake",errors.length?"Thanks for sharing! A few things need fixing before we can review your project.":exceptions.length?"Thanks for sharing! This one needs an exception review.":"Thanks for sharing! The intake fields are complete. Human review is still required.",...errors.map(x=>"- "+x),...exceptions.map(x=>"- Exception: "+x),...warnings.map(x=>"- Review note: "+x),"","[Contribution guide](https://github.com/"+owner+"/"+repo+"/blob/main/CONTRIBUTING.md) · [Submission help](https://github.com/"+owner+"/"+repo+"/issues/new?template=contribution-help.yml)","These checks cannot establish affiliation, originality, safety, AI authorship or whether the project actually runs. An exception label is not approval. Edit this submission to refresh the report."].join("\n");
+  const message=[marker,"### Submission intake",errors.length?"Thanks for sharing! A few things need fixing before we can review your project.":exceptions.length?"Thanks for sharing! This one needs an exception review.":"Thanks for sharing! The intake fields are complete. Human review is still required.",...feedback(errors,exceptions,warnings,kind,result.fields,diagnostics.entry,diagnostics.status),"","[Contribution guide](https://github.com/"+owner+"/"+repo+"/blob/main/CONTRIBUTING.md) · [Submission help](https://github.com/"+owner+"/"+repo+"/issues/new?template=contribution-help.yml)","These checks cannot establish affiliation, originality, safety, AI authorship or whether the project actually runs. An exception label is not approval. Edit this submission to refresh the report."].join("\n");
   const comments=await github.paginate(github.rest.issues.listComments,{...scopeItem,per_page:100});
   const previous=comments.find(x=>x.user?.login==="github-actions[bot]"&&x.body?.startsWith(marker));
   if(!previous)await github.rest.issues.createComment({...scopeItem,body:message});
