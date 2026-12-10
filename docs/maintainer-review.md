@@ -22,6 +22,8 @@ Prefer asking the original contributor to open one PR per project from their own
 
 Assign the original submitter to each replacement PR if GitHub permits it, and verify the assignment. If they cannot be assigned, @mention them in a conversation comment requesting missing information. Assignment, review requests and mentions do not grant description-editing rights; do not grant repository write access merely to enable editing. Accept corrections and confirmations in comments and have a maintainer update the description, preserving the original contributor's statements and links. The submitter is not an independent reviewer of their own work.
 
+For maintainer-created replacement commits, credit the original submitter using a `Co-authored-by: Name <email>` trailer, with their GitHub-linked commit identity obtained from the original contribution or supplied by the contributor. Do not guess an identity or expose private contact details. Verify the trailer on each replacement commit and preserve it in the final squash-merge commit message (or use a merge method that retains the original commit). An @mention or assignment alone is not Git authorship credit. After merging, verify the attribution on the default branch; GitHub contribution statistics may take time to update.
+
 Link all replacements in the original PR before closing it as superseded. Do not merge a replacement until the individual consent, affiliation, disclosure and review requirements are satisfied.
 
 ## Record a decision
