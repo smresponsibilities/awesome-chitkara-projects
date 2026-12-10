@@ -60,7 +60,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Desktop Apps & Tools
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [OmniScrobbler](https://github.com/smresponsibilities/omniscrobbler) - Browser extension for recording local viewing and reading history and optionally syncing it to media trackers.
 
 ## Backend & APIs
 
