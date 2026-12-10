@@ -130,5 +130,12 @@ function fixture(){
   assert.doesNotMatch(h.comments[0].body,/PR009/);
   assert.equal(h.comments.length,1);
   console.log("PASS corrected PR status reconciles without duplicate comment");
-  console.log("19 intake integration tests passed");
+  await h.invoke("pull_request_target",body,"Add Example Project",{mergeable:false},"success");
+  assert.ok(h.applied.has("status: needs details"));
+  assert.match(h.comments[0].body,/PR010/);
+  assert.match(h.comments[0].body,/Update branch/);
+  await h.invoke("pull_request_target",body,"Add Example Project",{mergeable:true},"success");
+  assert.doesNotMatch(h.comments[0].body,/PR010/);
+  assert.ok(h.applied.has("status: intake complete"));
+  console.log("20 intake integration tests passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
