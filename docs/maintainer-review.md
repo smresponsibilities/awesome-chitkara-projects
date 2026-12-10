@@ -16,6 +16,14 @@ Use this checklist as a review comment, not as another mandatory contributor for
 - [ ] Current-head CI and the current base are checked. For a project addition, verify that only README.md changes. Review workflow changes independently; candidate-controlled CI is not an authority.
 - [ ] A human reviewer has checked the evidence and disclosure. AI assistance is not authorship proof or a substitute for review. Maintainer-owned entries should receive independent review.
 
+## Split a multi-project submission
+
+Prefer asking the original contributor to open one PR per project from their own fork, so they retain ownership and can edit each description. If they agree to a maintainer-created split, create one draft per project, link the original PR, credit and @mention the original submitter in each replacement PR, and preserve the submitted evidence without inventing individual attestations.
+
+Assign the original submitter to each replacement PR if GitHub permits it, and verify the assignment. If they cannot be assigned, @mention them in a conversation comment requesting missing information. Assignment, review requests and mentions do not grant description-editing rights; do not grant repository write access merely to enable editing. Accept corrections and confirmations in comments and have a maintainer update the description, preserving the original contributor's statements and links. The submitter is not an independent reviewer of their own work.
+
+Link all replacements in the original PR before closing it as superseded. Do not merge a replacement until the individual consent, affiliation, disclosure and review requirements are satisfied.
+
 ## Record a decision
 
 Leave a short comment recording the decision (accept, request changes, exception, decline or defer), the specific evidence consulted, what was actually verified, and any limits or follow-up. For an exception, name the policy, the reason it is warranted and its scope. Do not waive consent, affiliation, originality, safety, public access or duplicate checks. Do not publish private information.
