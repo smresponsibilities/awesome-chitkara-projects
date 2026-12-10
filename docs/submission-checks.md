@@ -47,6 +47,10 @@ For an ordinary project PR, the bot attempts to re-evaluate the current GitHub m
 
 To correct the PR, edit its description via the pencil icon and edit README.md in the PR branch. If a maintainer created the PR and the original submitter cannot edit it, reply with actual field answers in a comment; a maintainer can transfer them. The bot does not attest for contributors, change PR descriptions, approve a project or automatically merge it. Existing feedback is updated in place after CI or a manual intake recheck. Check `node scripts/intake-feedback.test.cjs` for regression examples.
 
+## Refresh open submissions
+
+Every main-branch push and a daily scheduled run refreshes open PR intake against the current merge candidate. Use the manual intake workflow with `all` to refresh every open PR, a number for one PR, or leave it blank to sync labels. Conflicting branches receive PR010 with resolution steps. If GitHub has not calculated a fresh merge candidate yet, the bot reports that limitation rather than inventing errors; the next refresh retries it. A refresh is a trusted data-only review, not a replacement for fresh successful full CI. Each PR is re-fetched, closed or unrelated PRs are skipped, and a failure on one PR does not prevent the rest from being checked.
+
 ## Maintainer operations
 
 - `catalog-validation`: read-only PR validation and offline regression fixtures and mock-API tests of the triage lifecycle.
