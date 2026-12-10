@@ -2,7 +2,7 @@
 
 A curated list of public software and technical projects built by Chitkara University students, alumni, and faculty.
 
-Discover fellow builders across the Punjab and Himachal Pradesh campuses. The directory is open for its first community submissions.
+Discover useful projects from the Punjab and Himachal Pradesh campuses, with source material that readers can study or reproduce. The directory is open for community submissions.
 
 [Add your project](CONTRIBUTING.md) · [Suggest a project](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=project-suggestion.yml) · [Browse contributions](https://github.com/smresponsibilities/awesome-chitkara-projects/pulls)
 
@@ -60,7 +60,7 @@ Discover fellow builders across the Punjab and Himachal Pradesh campuses. The di
 
 ## Desktop Apps & Tools
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [OmniScrobbler](https://github.com/smresponsibilities/omniscrobbler) - Browser extension for recording local viewing and reading history and optionally syncing it to media trackers.
 
 ## Backend & APIs
 
@@ -68,7 +68,7 @@ Discover fellow builders across the Punjab and Himachal Pradesh campuses. The di
 
 ## Cloud & DevOps
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [raven](https://github.com/rvnhq/raven) - Self-hosted server monitoring and centralized logging with a Rust agent.
 
 ## AI & Machine Learning
 
@@ -184,7 +184,7 @@ Discover fellow builders across the Punjab and Himachal Pradesh campuses. The di
 
 ## Campus & Community
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [PractiGen](https://github.com/tanish19078/generateassignment) - Flask web app generating Word lab manuals, offline Packet Tracer network guides and DBMS ER-diagram reports.
 
 ## Business & Entrepreneurship
 
@@ -204,7 +204,7 @@ Discover fellow builders across the Punjab and Himachal Pradesh campuses. The di
 
 ## Social Impact & Accessibility
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [Clickless](https://github.com/smresponsibilities/clickless) - Keyboard-driven mouse control with screen-grid targeting, pointer movement and configurable shortcuts.
 
 ## Hackathon Winners
 
@@ -221,7 +221,7 @@ Discover fellow builders across the Punjab and Himachal Pradesh campuses. The di
 
 ## Contributing
 
-Build something useful? Read the contribution guidelines linked above to submit it. Original coursework, hackathon projects, research software and working prototypes are welcome; no minimum star count or prior open-source experience is required. All categories are open for submissions; propose a new one if none fits.
+Build something useful? Read the contribution guidelines linked above to submit it. Original coursework, hackathon projects, research software and working prototypes are welcome; no minimum star count or prior open-source experience is required. Inclusion depends on a concrete contribution and useful public evidence, not popularity. All categories are open for submissions; propose a new one if none fits.
 
 ## Footnotes
 

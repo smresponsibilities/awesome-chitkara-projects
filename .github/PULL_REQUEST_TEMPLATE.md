@@ -36,4 +36,4 @@
 
 - [ ] I confirm consent, originality and privacy.
 
-<!-- Before submitting: one new entry at the bottom of its category; no duplicate links; objective description starting uppercase and ending with a period. CI reports the exact fixes if needed. -->
+<!-- Search existing issues and PRs first, including closed ones. Explain differences from similar projects or forks. Preview the entry before submitting. Before submitting: one new entry at the bottom of its category; no duplicate links; objective description starting uppercase and ending with a period. CI reports the exact fixes if needed. -->

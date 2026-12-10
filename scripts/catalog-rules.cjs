@@ -7,7 +7,7 @@ function repositoryURL(value) {
   if (parts.some(x=>[".","..","-"].includes(x)) || (host!=="gitlab.com"&&parts.length!==2)) return null;
   if (host==="gitlab.com"&&parts.some(x=>["blob","tree","issues","merge_requests","releases"].includes(x.toLowerCase()))) return null;
   parts[parts.length-1]=parts[parts.length-1].replace(/\.git$/i,"");
-  if (!parts[parts.length-1]) return null;
+  if (!parts[parts.length-1]||[".","..","-"].includes(parts[parts.length-1])) return null;
   return {host,owner:parts[0],repo:parts[parts.length-1],key:host+"/"+parts.join("/").toLowerCase()};
 }
 
@@ -17,15 +17,24 @@ function descriptionOK(s){return /^[A-Z]/.test(s)&&s.endsWith(".")&&s.length>=15
 
 function catalog(text,categories){
   const errors=[],entries=[],seen=new Set(),headings=[],toc=[];
-  let section="",inFence=false;
+  let section="",inFence=false,comment=false;
+  const allHeadings=[];
   for(const [i,line] of text.split(/\r?\n/).entries()){
+    if(/^\s*<!-- (?:Awaiting community submissions\. Add an eligible project here\.|Placeholder) -->\s*$/.test(line)&&!comment&&!inFence&&categories.includes(section))continue;
+    if(comment||/<!--|-->/.test(line)){
+      errors.push({code:"CAT008",line:i+1,message:"Do not hide catalog content or headings inside HTML comments."});
+      if(comment){if(line.includes("-->"))comment=false;}
+      else if(line.includes("<!--")&&!line.slice(line.indexOf("<!--")+4).includes("-->"))comment=true;
+      continue;
+    }
+    if(/^ {0,3}<\/?(?:details|div|table|pre|section|article|blockquote|script|style|template)(?:\s|>)/i.test(line))errors.push({code:"CAT008",line:i+1,message:"Keep catalog headings and entries outside HTML containers."});
     if(/^\s*(?:```|~~~)/.test(line)){
       if(categories.includes(section)||section==="Contents")errors.push({code:"CAT008",line:i+1,message:"Do not hide entries or contents inside a code fence; use visible Markdown list entries."});
       inFence=!inFence;continue
     }
     if(inFence)continue;
     const h=/^## (.+)$/.exec(line);
-    if(h){section=h[1];if(!["Contents","Related Lists","Contributing","Footnotes"].includes(section))headings.push(section);continue}
+    if(h){section=h[1];allHeadings.push(section);if(!["Contents","Related Lists","Contributing","Footnotes"].includes(section))headings.push(section);continue}
     if(section==="Contents"&&line.trim()){
       const m=/^- \[([^\]]+)\]\(#([^)]+)\)$/.exec(line);
       if(!m||m[2]!==anchor(m[1]))errors.push({code:"CAT001",line:i+1,message:"Fix the Contents link: use the exact category name and its GitHub heading anchor."});
@@ -40,10 +49,14 @@ function catalog(text,categories){
     if(!url){errors.push({code:"CAT003",line:i+1,message:"Use a direct HTTPS repository homepage on GitHub, GitLab, Codeberg or Bitbucket; remove file paths, queries and fragments. For another host, use the suggestion form."});continue}
     if(seen.has(url.key))errors.push({code:"CAT004",line:i+1,message:"This repository is already listed. Update or move its existing entry instead of adding a duplicate."});
     seen.add(url.key);
+    if(!m[1].replace(/[\p{Cf}\p{Cc}\s]/gu,"").trim())errors.push({code:"CAT010",line:i+1,message:"Give the project a visible name."});
     if(/[<>]|\[[^\]]*\]\(|!\[|https?:\/\//i.test(m[1]+" "+m[3]))errors.push({code:"CAT009",line:i+1,message:"Use plain project names and descriptions; keep the repository link as the only link in the entry."});
     if(!descriptionOK(m[3]))errors.push({code:"CAT005",line:i+1,message:"Write an objective 15–240 character description beginning with an uppercase letter and ending with a period."});
     entries.push({name:m[1],url:m[2],key:url.key,category:section,line:i+1,raw:line});
   }
+  const expected=["Contents",...categories,...["Related Lists","Contributing","Footnotes"].filter(x=>allHeadings.includes(x))];
+  if(JSON.stringify(allHeadings)!==JSON.stringify(expected))errors.push({code:"CAT011",line:1,message:"Keep Contents first, followed by categories and optional closing sections, each exactly once."});
+  if(comment||inFence)errors.push({code:"CAT008",line:1,message:"Close unclosed HTML comments or code blocks."});
   if(JSON.stringify(headings)!==JSON.stringify(categories))errors.push({code:"CAT006",line:1,message:"Keep all configured category headings in order. Request a new category through the category form."});
   if(JSON.stringify(toc)!==JSON.stringify(categories))errors.push({code:"CAT007",line:1,message:"Keep Contents in sync with the configured categories; do not include Related Lists, Contributing or Footnotes."});
   return {errors,entries};
@@ -51,23 +64,29 @@ function catalog(text,categories){
 
 function fields(body){
   const result=Object.create(null),duplicates=new Set();
+  const stripped=(body||"").replace(/<!--[\s\S]*?-->/g,"");
+  const unclosedComment=stripped.includes("<!--");
   let current="",fence=null;
-  for(const line of (body||"").replace(/<!--[\s\S]*?-->/g,"").split(/\r?\n/)){
+  for(const line of stripped.split(/\r?\n/)){
     const boundary=/^\s{0,3}(`{3,}|~{3,})(.*)$/.exec(line);
     if(boundary){
       const char=boundary[1][0],length=boundary[1].length;
       if(!fence){fence={char,length};continue}
       if(char===fence.char&&length>=fence.length&&!boundary[2].trim()){fence=null;continue}
     }
-    if(fence)continue;
+    if(fence){if(["Setup or demo evidence","Original contribution and verification","Why it is useful"].includes(current))result[current]+=(result[current]?"\n":"")+line;continue}
     const h=/^### (.+?)\s*$/.exec(line);
     if(h){current=h[1];if(Object.hasOwn(result,current)){duplicates.add(current);result[current]+="\n"}else result[current]="";continue}
     if(current)result[current]+=(result[current]?"\n":"")+line;
   }
-  return {values:Object.fromEntries(Object.entries(result).map(([k,v])=>[k,v.trim()])),duplicates};
+  return {values:Object.fromEntries(Object.entries(result).map(([k,v])=>[k,k==="Confirmation"?v.replace(/^(?:[ \t]*\r?\n)+/,"").trimEnd():v.trim()])),duplicates,unclosedComment,unclosedFence:!!fence};
 }
 
-function filled(s){return !!s&&s.length>=3&&!/^(?:_?no response_?|n\/a|none|tbd|todo|\.{2,}|<[^>]+>)$/i.test(s.trim())}
+function filled(s){
+  if(!s)return false;
+  const value=s.trim().replace(/^[*_`]+|[*_`]+$/g,"").replace(/\p{Cf}/gu,"").trim();
+  return value.length>=3&&!/^(?:no response|n\/a|none|tbd|todo|not applicable|coming soon|\.\s*\.|\.*|<[^>]+>)$/i.test(value);
+}
 
 function intake(body,categories,kind){
   const parsed=fields(body),f=parsed.values,errors=[];
@@ -91,7 +110,8 @@ function intake(body,categories,kind){
     if(!descriptionOK(f["One-line description"]||""))error("INT005","Provide an objective description of 15–240 characters, starting uppercase and ending with a period.");
   }
   for(const name of ["Project repository","Category","Chitkara affiliation","Setup or demo evidence","Why it is useful","Original contribution and verification","AI assistance","Project name","One-line description","Exception context","Confirmation"])if(parsed.duplicates.has(name))error("INT008","Keep exactly one "+name+" section; combine your answers into it.");
-  if(!/^\s*-\s*\[[xX]\]\s+I confirm consent, originality and privacy\.\s*$/m.test(f.Confirmation||""))error("INT006","Tick the confirmation checkbox to confirm consent, originality and privacy.");
+  if(parsed.unclosedComment||parsed.unclosedFence)error("INT009","Close any unfinished HTML comment or code block before submitting.");
+  if(!/^ {0,3}-[ \t]+\[[xX]\][ \t]+I confirm consent, originality and privacy\.[ \t]*$/.test(f.Confirmation||""))error("INT006","Tick the confirmation checkbox to confirm consent, originality and privacy.");
   return {errors,url,category:categories.includes(f.Category)?f.Category:null,fields:f};
 }
 
@@ -136,7 +156,7 @@ function qualityAdvice(f){
 function metadataAdvice(data,readmeStatus,options={}){
   const errors=[],warnings=[],exceptions=[];
   const now=options.now?new Date(options.now):new Date();
-  if(data.private||data.visibility==="private")errors.push("The repository is private. Make the source public or use a public repository.");
+  if(data.private||data.visibility==="private"||data.visibility==="internal")errors.push("The repository is private. Make the source public or use a public repository.");
   if(data.disabled)errors.push("The repository is disabled. Submit an accessible repository.");
   if(data.size===0)errors.push("The repository appears empty. Push the actual project source or design files first.");
   if(data.archived)exceptions.push("EX001: The repository is archived. Explain why it remains useful, reproducible and safe.");

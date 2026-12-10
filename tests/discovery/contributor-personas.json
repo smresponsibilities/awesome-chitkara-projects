@@ -1,0 +1,62 @@
+[
+  {
+    "id": "first-year",
+    "category": "Web Apps",
+    "context": "New to GitHub; uses the browser editor",
+    "description": "A campus timetable with documented setup."
+  },
+  {
+    "id": "mobile-only",
+    "category": "Mobile Apps",
+    "context": "Submits from a phone and copies form answers",
+    "description": "A reminder app with a documented demo."
+  },
+  {
+    "id": "hardware",
+    "category": "Embedded Systems & Electronics",
+    "context": "Shares schematics and firmware",
+    "description": "A sensor logger with wiring instructions."
+  },
+  {
+    "id": "mechanical",
+    "category": "Mechanical & Automotive Engineering",
+    "context": "Shares CAD and assembly documentation",
+    "description": "A mechanical assembly with CAD files."
+  },
+  {
+    "id": "researcher",
+    "category": "Research & Academic",
+    "context": "Shares data and reproducible methods",
+    "description": "A reproducible research experiment with a public report."
+  },
+  {
+    "id": "alumnus",
+    "category": "Dev Tools & Libraries",
+    "context": "Maintains a small utility",
+    "description": "A command line utility with usage examples."
+  },
+  {
+    "id": "designer",
+    "category": "Design Systems & UI",
+    "context": "Shares components and design files",
+    "description": "A documented interface component collection."
+  },
+  {
+    "id": "faculty",
+    "category": "Education & EdTech",
+    "context": "Shares learning materials and source",
+    "description": "A teaching tool with reproducible examples."
+  },
+  {
+    "id": "maintainer",
+    "category": "Open Source & Tooling",
+    "context": "Reviews existing entries and corrections",
+    "description": "A utility with documented maintenance procedures."
+  },
+  {
+    "id": "third-party",
+    "category": "Social Impact & Accessibility",
+    "context": "Recommends a project with consent",
+    "description": "An accessibility tool with documented usage."
+  }
+]

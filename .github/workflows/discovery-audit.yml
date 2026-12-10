@@ -1,0 +1,42 @@
+name: contributor-discovery
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/**', 'tests/discovery/**', '.github/workflows/discovery-audit.yml', '.github/categories.json', '.github/labels.json', '.github/workflows/delete-merged-branch.yml', '.github/workflows/catalog-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Execute 1000 assumption-derived contributor scenarios
+        run: node scripts/discovery-audit.cjs
+      - name: Round 2 — evidence, trust and concurrent submission scenarios
+        run: node scripts/discovery-round2.cjs
+      - name: Round 3 — execute branch cleanup against disposable Git repositories
+        if: always()
+        run: node scripts/git-safety-audit.cjs
+      - name: Round 4 — actual Git concurrent merge conflicts and duplicates
+        if: always()
+        run: node scripts/git-concurrency-audit.cjs
+      - name: Round 5 — 1000 new boundary and trust scenarios
+        if: always()
+        run: node scripts/discovery-round5.cjs
+      - name: Preserve full evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contributor-discovery-evidence
+          path: |
+            audit-output/
+            audit-round2/
+            audit-round5/
+          if-no-files-found: error

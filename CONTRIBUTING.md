@@ -6,15 +6,15 @@ This independent list welcomes students, alumni and faculty from both campuses a
 
 ## Add your project
 
-1. Check the [current list](README.md) for duplicates.
-2. Fork the repository and open README.md for editing. On GitHub, the pencil icon lets you propose an edit without installing Git.
+1. Search the [current list](README.md), [previous suggestions and discussions in issues](https://github.com/smresponsibilities/awesome-chitkara-projects/issues?q=is%3Aissue), and [open and closed pull requests](https://github.com/smresponsibilities/awesome-chitkara-projects/pulls?q=is%3Apr). Search by project name and repository URL; update an existing submission rather than opening another.
+2. [Open README.md in GitHub's editor](https://github.com/smresponsibilities/awesome-chitkara-projects/edit/main/README.md). If you do not have write access, GitHub will offer to create a fork. You do not need to install Git.
 3. Add one line at the bottom of the best matching category. For a normal project PR, change only README.md:
 
    ```markdown
    - [Project Name](https://github.com/student/project) - Objective description of what the project does.
    ```
 
-4. Open a pull request titled `Add Project Name`. Complete the template with your affiliation, setup/demo evidence, and why the project is useful.
+4. Open a pull request titled `Add Project Name`. Complete the template with affiliation, setup/demo evidence, usefulness, original contribution and AI assistance. Review the preview before submitting.
 5. Respond to review feedback on the same pull request.
 
 Not ready to open a pull request? Use the [project suggestion form](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=project-suggestion.yml). A maintainer can help you with the first contribution. Suggesting someone else's work requires their knowledge and consent.
@@ -67,7 +67,7 @@ Use an existing section where possible. If the appropriate category is not yet i
 | Hackathon Winners | Projects with publicly documented awards when no technical category fits better |
 | Research & Academic | Reproducible research, academic projects and documented technical experiments |
 
-List each project once, under its primary purpose. If the project won an award, include public evidence in the PR rather than duplicating the entry.
+List each project once, under its primary purpose. When categories overlap, prefer the reader's reason for using it: a mobile classroom tool belongs in Education & EdTech if teaching is the central contribution; a general-purpose Android library belongs in Dev Tools & Libraries. Use Hackathon Winners only when an award is documented and no more specific category fits. If the project won an award, include public evidence in the PR rather than duplicating the entry.
 
 ## Eligibility and quality
 
@@ -75,8 +75,10 @@ List each project once, under its primary purpose. If the project won an award, 
 - **Public source:** The linked repository must contain the actual project, such as source code, reproducible research, design files or hardware documentation, not just a landing page, an empty scaffold, or a binary.
 - **Original contribution:** Tutorial clones, unchanged forks and unreviewed AI-generated submissions are not eligible. AI-assisted work is welcome if the author understands it, owns their contribution and can demonstrate functionality.
 - **Usable or reproducible:** The README explains the project and how to install, run, build or reproduce it. A working prototype is fine if its limitations are documented.
-- **Maintained or complete:** Meaningful activity within the past 12 months, or evidence that the project is complete and still usable. Archived or unusually documented projects need an explicit exception review; inaccessible or empty projects must be fixed.
+- **Maintained or complete:** Meaningful activity within the past 12 months, or evidence that the project is complete and still usable. Archived projects require an explicit exception review and normally belong in a separate historical record, not the active list. Unusually documented projects need evidence of equivalent public documentation; inaccessible or empty projects must be fixed.
 - **License:** An explicit source license is encouraged. A public repository without a license may be listed, but readers must not assume they have permission to reuse its code.
+
+Aim for a short, readable rendered line (roughly 100 characters including project name when practical). Use the actual project name, not a slogan; avoid repeating the name, university affiliation or category in the description. For similar projects or forks, explain the meaningful difference in your submission rather than making comparative marketing claims.
 
 Entries must have a direct repository homepage on GitHub, GitLab, Codeberg or Bitbucket (HTTPS, no file path, query or fragment), a concise objective description of 15–240 characters beginning with a capital letter and ending with a period, and no marketing claims. If hosted elsewhere, use the contribution help form for manual review. Do not use referral links, star counts or unsupported benchmark claims.
 
@@ -102,17 +104,17 @@ One project per ordinary submission PR. Maintainers may group housekeeping chang
 
 Maintainers check the repository, affiliation, setup instructions, entry format and duplicate links. Reviewers should be able to explain what makes each project worth recommending, rather than accepting every eligible repository. Running the project is preferred where practical; a documented public demo or release can support the review. Automated checks cover formatting, duplicates, PR metadata and links. Intake triage additionally checks public GitHub repository metadata and README availability; other hosts and transient errors receive manual review. Neither automated process proves affiliation, originality, safety or runtime correctness.
 
-- Run `npx --yes awesome-lint README.md` locally if you have Node.js installed.
+- Run `npx --yes awesome-lint@2.3.0 README.md` locally if you have Node.js installed.
 - GitHub Actions runs awesome-lint on pushes to main and pull requests.
 - The link checker runs on pull requests, Markdown changes to main and a weekly schedule. Transient outages require human review before removing an entry.
 
-New entries normally receive a 48-hour review window; allow several days for a response. Maintenance fixes can be handled sooner. If a project becomes unavailable or an author wants it removed, open an issue or a removal PR. A complete, usable project is not removed simply because it has no recent commits.
+New entries normally receive a 48-hour review window; allow several days for a response. Maintenance fixes can be handled sooner. If a project becomes unavailable or an author wants it removed, open an issue or a removal PR. A complete, usable project is not removed simply because it has no recent commits. The scheduled catalog-health report flags stale, inaccessible, archived or redirected repositories for a human decision; it never edits the catalog. See the [maintainer review guide](docs/maintainer-review.md).
 
 ## Maintainer baseline
 
 Follow the [Awesome manifesto](https://github.com/sindresorhus/awesome/blob/main/awesome.md) and [list guidelines](https://github.com/sindresorhus/awesome/blob/main/pull_request_template.md): keep the scope concise, the contents first, entry descriptions consistent, the unmodified Awesome badge visible, and the index manually curated. During launch, keep the empty category placeholders requested by the maintainer; reconsider unused sections before upstream submission. Keep CI badges and promotional claims out of the README.
 
-Before considering upstream inclusion, build a genuinely community-curated list with independent human review, check for existing lists, allow at least 30 days from the initial public launch, and satisfy the upstream requirements in full. A passing lint check alone does not establish eligibility or endorsement.
+Before considering upstream inclusion, build a genuinely community-curated list with independent human review, check for existing lists, allow at least 30 days from the initial public launch, move any archived exceptions into a separate historical record, and satisfy the upstream requirements in full. Upstream prohibits AI-generated lists and fully AI-generated submissions; this repository's tooling and policy drafts have received AI assistance, so human curation and an honest eligibility assessment are mandatory before any application. Do not claim that this list is accepted or that a passing lint test establishes eligibility. A passing lint check alone does not establish eligibility or endorsement.
 
 ## After your project is listed
 

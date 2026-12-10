@@ -39,6 +39,14 @@
 | PR007 | Append the entry to the bottom of its category. |
 | PR008 | Keep unrelated README text unchanged. |
 
+## How to fix a flagged submission
+
+The intake comment groups required fixes, exception requests and human-review notes. Each item includes a corrective action; failed submissions also receive guidance for every submission question, with fictional examples where useful. Never copy examples as creator evidence. AI disclosure must be exactly one of the three template choices, and the confirmation section must contain only the checked consent sentence after the creator has actually confirmed it.
+
+For an ordinary project PR, the bot attempts to re-evaluate the current GitHub merge candidate using trusted main validation rules. It reads README files as data from the exact base and merge commit, verifies the merge parents match the PR's current base and head, and reads the changed-file list. It never executes contributor code or reads untrusted workflow artifacts with write permission. For PR004 and PR006 it can show the exact safe title or category; when the merge candidate is unavailable or stale, it explicitly falls back to the read-only CI report rather than guessing. Unknown input and unsafe project names are not echoed into comments.
+
+To correct the PR, edit its description via the pencil icon and edit README.md in the PR branch. If a maintainer created the PR and the original submitter cannot edit it, reply with actual field answers in a comment; a maintainer can transfer them. The bot does not attest for contributors, change PR descriptions, approve a project or automatically merge it. Existing feedback is updated in place after CI or a manual intake recheck. Check `node scripts/intake-feedback.test.cjs` for regression examples.
+
 ## Maintainer operations
 
 - `catalog-validation`: read-only PR validation and offline regression fixtures and mock-API tests of the triage lifecycle.
@@ -65,7 +73,7 @@ Public metadata and README lengths fetched on 2026-12-04 IST. These repositories
 
 ## Ten-scenario regression replay
 
-Ten additional real repository metadata snapshots drive isolated PR and issue-form scenarios. The scenarios include archived and inactive repositories, duplicates, missing evidence, mismatched category, unchecked consent, vague evidence, file URLs and alternate README formats. Form answers are synthetic, never public submissions. Run `node scripts/ten-repository-dry-runs.test.cjs` locally. CI repeats the four regression scripts ten times; this tests repeatability, not real application functionality or creator affiliation.
+Ten additional real repository metadata snapshots drive isolated PR and issue-form scenarios. The scenarios include archived and inactive repositories, duplicates, missing evidence, mismatched category, unchecked consent, vague evidence, file URLs and alternate README formats. Form answers are synthetic, never public submissions. Run `node scripts/ten-repository-dry-runs.test.cjs` locally. CI runs the focused suites once; the independent discovery workflow explores broader contributor scenarios. These tests do not establish real application functionality or creator affiliation.
 
 ## Regression isolation and PR feedback
 
@@ -73,4 +81,22 @@ Repository dry runs generate independent catalogs with 0, 1 and 5 entries per ca
 
 ## Stress checks
 
-Main-branch CI and manual validation run 100 full cycles with different deterministic seeds; PR CI runs ten to keep contribution checks fast. Each cycle checks the existing suites plus ten seeded assertions across varied categories, catalog sizes and line endings. Failures print the exact seed, suite and error. Synthetic fixtures never become directory entries. Duplicate suggestions now receive CAT004 against the trusted main README; failed PR validation receives PR009, duplicate form headings INT008, and markup or secondary links in entries CAT009. The bot's labels are advisory, not permission to merge.
+The former 100-cycle repeated regression job has been retired from CI. Focused validation runs once; the independent discovery audit explores 100 challenge definitions across ten contributor contexts. The old seeded runner remains available for targeted local debugging. Synthetic fixtures never become directory entries. Duplicate suggestions now receive CAT004 against the trusted main README; failed PR validation receives PR009, duplicate form headings INT008, and markup or secondary links in entries CAT009. The bot's labels are advisory, not permission to merge.
+
+## Contributor discovery audit
+
+Run `node scripts/discovery-audit.cjs` for 1,000 isolated scenario executions (100 challenge definitions crossed with ten persona/category contexts). The separate contributor-discovery workflow preserves scenarios, outcomes, defects and group totals as an Actions artifact. Ordinary catalog CI runs its focused tests once, not repeated loops. Discovery tests exercise the actual validator and intake/router code with mocked APIs. They do not establish real affiliation, originality, browser usability or live branch deletion. See docs/audits/discovery-method.md.
+
+## Further discovery rounds
+
+Round 2 challenges evidence formatting, trusted-base checks and stale/concurrent submissions across the contributor personas. Round 3 extracts the actual cleanup shell from its workflow and executes it with real local Git refs and mocked GitHub API responses, including a competing ref update. The trusted-base check reads the candidate as data; it does not prevent a contributor from modifying a workflow definition, so review/branch protection remain necessary. No live branch is deleted by the audit.
+
+Round 4 creates disposable Git repositories, starts two independently valid contributor branches, merges one and exercises three outcomes for the second: distinct nonconflicting projects, a clean Git merge containing a logical duplicate, and a same-category merge conflict resolved by appending the second entry. Actual Git operations are local only; the trusted validator decides logical validity independently of Git's merge status.
+
+## Round 5: structure and trust boundaries
+
+Run `node scripts/discovery-round5.cjs` for 100 new challenge definitions across ten contributor contexts. This covers 200 Markdown structure cases, 250 repository identity cases, 250 form cases, 150 combined metadata and quality cases, and 150 workflow event cases. CAT011 detects repeated or misplaced reserved headings; INT009 detects unfinished markup in submissions. The trusted check also validates catalog structure for maintenance PRs with other changed files. No live issues, branches or external projects are modified by the audit.
+
+## Catalog health and editorial review
+
+The `catalog-health` workflow is read-only, runs on a weekly schedule and can be dispatched manually. It checks existing GitHub entries against public repository metadata, reports missing or redirected repositories, archived or inactive projects and access failures, and leaves the decision to maintainers. Non-GitHub entries are listed for manual review. It never opens issues, deletes entries or executes listed code. Review the report in Actions and use the [maintainer checklist](maintainer-review.md). Awesome lint is version-pinned at 2.3.0; the link checker now includes the living troubleshooting and review guides (historical CI artifact links may expire, so old audit reports are not included in that recurring scan).

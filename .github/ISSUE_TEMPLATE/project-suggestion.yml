@@ -5,7 +5,7 @@ labels: ["suggestion"]
 body:
   - type: markdown
     attributes:
-      value: "Thank you for contributing! No Git experience needed. Please use only public evidence and obtain the creator's consent."
+      value: "Thank you for contributing! No Git experience needed. Search existing issues and pull requests before submitting. Use only public evidence and obtain the creator's consent."
   - type: input
     id: project
     attributes:
@@ -95,7 +95,7 @@ body:
     id: description
     attributes:
       label: "One-line description"
-      description: "15–240 characters. Begin with uppercase and end with a period."
+      description: "15–240 characters. Begin with uppercase and end with a period. Use a factual description, not a tagline or repeated project name."
     validations:
       required: true
   - type: textarea

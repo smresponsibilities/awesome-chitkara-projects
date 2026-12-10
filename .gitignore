@@ -3,3 +3,8 @@ Thumbs.db
 node_modules/
 .npm/
 .editorconfig.bak
+
+# Local audit artifacts (never catalog entries)
+audit-output/
+audit-round*/
+catalog-health.json

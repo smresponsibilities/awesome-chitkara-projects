@@ -23,7 +23,7 @@ jobs:
           days-before-pr-close: 14
           stale-issue-message: 'This issue has not seen activity in 60 days and will be closed in 14 days unless it gets renewed attention. Update the issue with public evidence or ask for contribution help if you need assistance.'
           stale-pr-message: 'This pull request has not seen activity in 45 days and will be closed in 14 days. Update the PR with the requested fixes or ask for help.'
-          close-issue-message: 'Closing due to inactivity. Feel free to reopen with a fresh pull request.'
+          close-issue-message: 'Closing due to inactivity. Reopen this issue with updated evidence or ask for help.'
           close-pr-message: 'Closing due to inactivity. Reopen or resubmit when the entry is ready.'
           exempt-issue-labels: 'suggestion,maintenance,security,category request,status: manual review,exception needed,quality review'
           exempt-pr-labels: 'security,status: manual review,status: intake complete,exception needed,quality review'

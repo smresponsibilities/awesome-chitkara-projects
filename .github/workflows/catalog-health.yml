@@ -1,0 +1,39 @@
+name: catalog-health
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/catalog-health.cjs', 'scripts/catalog-health.test.cjs', '.github/workflows/catalog-health.yml']
+  schedule:
+    - cron: '30 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test health classification
+        run: node scripts/catalog-health.test.cjs
+      - name: Inspect listed repository metadata
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require("node:fs");
+            const {scan}=require(process.cwd()+"/scripts/catalog-health.cjs");
+            const result=await scan({readme:fs.readFileSync("README.md","utf8"),categories:require(process.cwd()+"/.github/categories.json"),getRepo:async args=>(await github.rest.repos.get(args)).data});
+            fs.writeFileSync("catalog-health.json",JSON.stringify(result,null,2)+"\n");
+            await core.summary.addHeading("Catalog health — metadata review only").addTable([["Total","Metadata OK","Needs review","Manual","Unchecked"],[result.counts.total,result.counts["metadata-ok"],result.counts.review,result.counts.manual,result.counts.unchecked].map(String)]).addRaw("See the JSON artifact for findings. No entries were edited or removed.").write();
+            core.info(JSON.stringify(result.counts));
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-health
+          path: catalog-health.json
+          if-no-files-found: error

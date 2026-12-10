@@ -29,10 +29,10 @@ function fixture(){
   };
   const github={paginate:async(fn,args)=>fn(args),rest:{issues,repos:{
     get:async()=>{if(failure)throw err(failure);return {data:metadata}},
-    getReadme:async()=>{if(readmeFailure)throw err(readmeFailure);return {data:{}}}
+    getReadme:async()=>{if(readmeFailure)throw err(readmeFailure);return {data:{encoding:"base64",content:Buffer.from("A fixture README with purpose, installation, test commands and reproduction instructions.").toString("base64")}}}
   }}};
   let catalogText=makeCatalog(categories,0);
-  const invoke=async(event,content,title,extra={},validation)=>{
+  const invoke=async(event,content,title,extra={},validation="success")=>{
     const item={number:99,state:"open",title,body:content,...extra};
     const payload=event==="issues"?{issue:item}:event==="pull_request_target"?{pull_request:item,validation_conclusion:validation}:{};
     await triage({github,catalogText,context:{repo:{owner:"example",repo:"catalog"},eventName:event,payload},core:{info(){}}});

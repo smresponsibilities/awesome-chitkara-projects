@@ -1,0 +1,132 @@
+[
+  {
+    "id": "first-time",
+    "count": 100,
+    "premise": "A first-time contributor can complete intake without hidden knowledge.",
+    "inversion": "What if the contributor uses incomplete, copied or unconventional answers?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  },
+  {
+    "id": "eligibility",
+    "count": 100,
+    "premise": "A syntactically valid form provides enough evidence.",
+    "inversion": "What if the field is nonempty but has no evidence, or the repository is inaccessible?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  },
+  {
+    "id": "documentation",
+    "count": 100,
+    "premise": "A README and repository metadata establish usable documentation.",
+    "inversion": "What if documentation is elsewhere, unreadable, or claims more than it demonstrates?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  },
+  {
+    "id": "quality",
+    "count": 100,
+    "premise": "A polished description is a reliable quality signal.",
+    "inversion": "What if the prose is generic, exaggerated or the human wrote terse but useful evidence?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  },
+  {
+    "id": "adversarial",
+    "count": 150,
+    "premise": "A valid-looking PR changes only one visible project entry.",
+    "inversion": "What if the submission hides content, changes another entry or uses deceptive links?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  },
+  {
+    "id": "exceptions",
+    "count": 100,
+    "premise": "Exceptions are unusual and safe to review manually.",
+    "inversion": "What if archive status, alternate hosts and missing documents coexist with hard failures?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  },
+  {
+    "id": "duplicates",
+    "count": 100,
+    "premise": "Repository URL identity is stable across submissions.",
+    "inversion": "What if a project is renamed, already listed or submitted using an alias?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  },
+  {
+    "id": "recovery",
+    "count": 100,
+    "premise": "The automation receives fresh events and can finish its work.",
+    "inversion": "What if API calls fail, a validation fails or a contributor corrects their form?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  },
+  {
+    "id": "maintenance",
+    "count": 100,
+    "premise": "A maintenance request or reviewer decision is harmless.",
+    "inversion": "What if a maintenance action changes the catalog or an old event targets a different PR?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  },
+  {
+    "id": "mobile-ux",
+    "count": 50,
+    "premise": "The written form is equally usable across clients.",
+    "inversion": "What if mobile copy/paste changes Markdown or line endings?",
+    "dimensions": [
+      "audience",
+      "reversal",
+      "time",
+      "causality"
+    ],
+    "basis": "Wonder Pill: named premise, inversion, derived scenarios; concrete execution rather than open-ended mind map."
+  }
+]
