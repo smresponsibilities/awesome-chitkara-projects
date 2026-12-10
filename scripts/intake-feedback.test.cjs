@@ -1,0 +1,50 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {feedback,guidance,currentDiagnostics}=require("./intake-feedback.cjs");
+const sha=c=>c.repeat(40);
+const base=sha("a"),head=sha("b"),merge=sha("c");
+const cats=["Web Apps","Mobile Apps"],scope={owner:"example",repo:"catalog"};
+const before="# Awesome Test\n\n## Contents\n\n- [Web Apps](#web-apps)\n- [Mobile Apps](#mobile-apps)\n\n## Web Apps\n\n<!-- Awaiting community submissions. Add an eligible project here. -->\n\n## Mobile Apps\n\n<!-- Awaiting community submissions. Add an eligible project here. -->\n";
+const after=before.replace("<!-- Awaiting community submissions. Add an eligible project here. -->","- [RepoCipher - AI](https://github.com/example/project) - Interactive simulator for comparing CPU scheduling algorithms.");
+const goodBody="### Project repository\n\nhttps://github.com/example/project\n\n### Category\n\nWeb Apps\n\n### Chitkara affiliation\n\nStudent, creator attestation.\n\n### Setup or demo evidence\n\nREADME setup section.\n\n### Why it is useful\n\nDemonstrates scheduling algorithms.\n\n### Original contribution and verification\n\nChecked the scheduling algorithm test and verified the comparison flow.\n\n### AI assistance\n\nNo AI assistance\n\n### Confirmation\n\n- [x] I confirm consent, originality and privacy.";
+const pr={number:15,base:{sha:base},head:{sha:head},merge_commit_sha:merge,title:"Add RepoCipher - AI to Web Apps list",body:goodBody.replace("No AI assistance","").replace("[x]","[ ]")};
+function fixture({parents=[{sha:base},{sha:head}],files=[{filename:"README.md"}],candidate=after,fail=false}={}){
+ let reads=0;
+ const api={paginate:async(fn,args)=>fn(args),rest:{git:{getCommit:async()=>({data:{parents}})},repos:{getContent:async({ref,path})=>{
+  reads++;assert.equal(path,"README.md");assert.ok([base,merge].includes(ref));if(fail)throw Error("network error");
+  return {data:{encoding:"base64",content:Buffer.from(ref===base?before:candidate).toString("base64")}};
+ }},pulls:{listFiles:async()=>files}}};
+ return {api,reads:()=>reads};
+}
+(async()=>{
+ const f=fixture();
+ const r=await currentDiagnostics(f.api,scope,pr,cats);
+ assert.equal(r.status,"verified");assert.equal(f.reads(),2);
+ assert.deepEqual(r.errors.map(x=>x.code).sort(),["INT001","INT006","PR004"]);
+ const report=feedback(r.errors.map(e=>e.message),[],[],"pr",{},r.entry,r.status).join("\n");
+ assert.match(report,/Add RepoCipher - AI/);
+ assert.match(report,/No AI assistance \| AI assisted; reviewed and tested \| Unknown/);
+ assert.match(report,/\[x\] I confirm consent, originality and privacy/);
+ for(const field of ["Project repository","Category","Chitkara affiliation","Setup or demo evidence","Why it is useful","Original contribution and verification","AI assistance","Confirmation","Exception context"])assert.ok(report.includes(field),field);
+ assert.match(report,/If you cannot edit a maintainer-created PR/);
+ assert.doesNotMatch(report,/Project name\*\*/);
+ const malicious=guidance("PR004: Incorrect title.",{name:"@everyone <script>foo</script>"});
+ assert.doesNotMatch(malicious,/@everyone|<script>/);
+ assert.match(guidance("PR006: Wrong category.",{category:"Mobile Apps"}),/Mobile Apps/);
+ const stale=fixture({parents:[{sha:sha("d")},{sha:head}]});
+ assert.equal((await currentDiagnostics(stale.api,scope,pr,cats)).status,"unavailable");assert.equal(stale.reads(),0);
+ assert.equal((await currentDiagnostics(fixture({fail:true}).api,scope,pr,cats)).status,"unavailable");
+ assert.equal((await currentDiagnostics({},scope,{...pr,merge_commit_sha:"bad"},cats)).status,"unavailable");
+ const extra=await currentDiagnostics(fixture({files:[{filename:"README.md"},{filename:"evil.cjs"}]}).api,scope,pr,cats);
+ assert.ok(extra.errors.some(e=>e.code==="PR003"));
+ const corrected=await currentDiagnostics(f.api,scope,{...pr,title:"Add RepoCipher - AI",body:goodBody},cats);
+ assert.equal(corrected.errors.length,0);
+ const suggestion=feedback(["INT004: Enter the project name."],[],[],"suggestion",{},null,"not-applicable").join("\n");
+ assert.match(suggestion,/Project name/);assert.match(suggestion,/One-line description/);
+ const complete=feedback([],[],[],"pr",{},null,"verified").join("\n");
+ assert.equal(complete,"");
+ const fallback=feedback(["PR009: The read-only catalog validation failed."],[],[],"pr",{},null,"unavailable").join("\n");
+ assert.match(fallback,/could not be verified/);
+ assert.match(fallback,/first failed step/);
+ console.log("PASS prescriptive feedback, actual PR error replay, all form fields, safe rendering, verified merge parents, unavailable API, corrected submission and suggestion guidance");
+})().catch(e=>{console.error(e);process.exitCode=1});
