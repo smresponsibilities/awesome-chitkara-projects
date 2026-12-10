@@ -51,6 +51,7 @@ module.exports=async function({github,context,core,catalogText}){
   for(const e of diagnostics.errors){
     if(!errors.includes(e.message))errors.push(e.message);
   }
+  if(pr&&pr.mergeable===false)errors.push("PR010: The current branch has merge conflicts with main. Update your branch and resolve conflicts before review.");
   const validation=context.payload.validation_conclusion;
   if(pr&&validation!=="success"){
     if(validation==="failure"&&(!diagnostics.errors.length||diagnostics.status!=="verified"))errors.push("PR009: The read-only catalog validation failed. Open the Checks tab for the exact error and fix it before review.");
