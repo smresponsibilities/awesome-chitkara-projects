@@ -38,6 +38,7 @@ const FIXES={
  PR007:"Move the new entry to the bottom of its category.",
  PR008:"Undo unrelated README edits and retain only your new project entry.",
  PR009:"Open the failed catalog-validation job and expand the first failed step. If the branch conflicts, resolve it and push again.",
+ PR010:"Use Update branch if available, or merge the latest main into your PR branch. Keep existing catalog entries and append only your own entry; resolve conflicts and push.",
  TRUST001:"Restore the trusted category registry; use a separate maintenance PR for category changes.",
  QUALITY001:"Replace template placeholders with facts about your implementation.",
  QUALITY002:"Replace promotional wording with features, measured results or limitations.",
