@@ -60,7 +60,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Desktop Apps & Tools
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [DIYPets](https://github.com/smresponsibilities/diypets) - Rust desktop pets with animated sprites, a pixel-art editor and optional agent-driven reactions.
 
 ## Backend & APIs
 
