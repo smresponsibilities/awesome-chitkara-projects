@@ -56,7 +56,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Mobile Apps
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [ccp](https://github.com/garvittsingla/ccp): Android app for automating chitkara captative portal login flow, check [releases](https://github.com/garvittsingla/ccp/releases) to get the apk.
 
 ## Desktop Apps & Tools
 
@@ -112,11 +112,15 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Dev Tools & Libraries
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [lq](https://github.com/bakayu/lq): A CLI tool to add custom .gitignore and LICENSE templates to your projects right from your terminal.
 
 ## Open Source & Tooling
 
 <!-- Awaiting community submissions. Add an eligible project here. -->
+
+- [gitx](https://github.com/gitxtui/gitx): `gitx` is a Terminal User Interface (TUI) built with Go to help you learn and interact with Git. It provides a visual way to handle common Git commands, making it easier for both beginners and experienced users to manage their repositories without leaving the terminal.
+
+- [raven](https://github.com/rvnhq/raven): A lightweight, self-hostable cloud infrastructure monitoring and telemetry platform.
 
 ## IoT & Hardware
 
@@ -168,7 +172,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Computer Graphics & Animation
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [pyre](https://github.com/Open-Source-Chandigarh/pyre): A high-performance, modular 3D rendering engine architecture built with Modern OpenGL 4.6 and C++20.
 
 ## Design Systems & UI
 
@@ -184,7 +188,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Campus & Community
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [ccp](https://github.com/garvittsingla/ccp): A CLI tool to automate the chitkara captative portal login flow.
 
 ## Business & Entrepreneurship
 
