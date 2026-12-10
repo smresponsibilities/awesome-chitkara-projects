@@ -39,6 +39,14 @@
 | PR007 | Append the entry to the bottom of its category. |
 | PR008 | Keep unrelated README text unchanged. |
 
+## How to fix a flagged submission
+
+The intake comment groups required fixes, exception requests and human-review notes. Each item includes a corrective action; failed submissions also receive guidance for every submission question, with fictional examples where useful. Never copy examples as creator evidence. AI disclosure must be exactly one of the three template choices, and the confirmation section must contain only the checked consent sentence after the creator has actually confirmed it.
+
+For an ordinary project PR, the bot attempts to re-evaluate the current GitHub merge candidate using trusted main validation rules. It reads README files as data from the exact base and merge commit, verifies the merge parents match the PR's current base and head, and reads the changed-file list. It never executes contributor code or reads untrusted workflow artifacts with write permission. For PR004 and PR006 it can show the exact safe title or category; when the merge candidate is unavailable or stale, it explicitly falls back to the read-only CI report rather than guessing. Unknown input and unsafe project names are not echoed into comments.
+
+To correct the PR, edit its description via the pencil icon and edit README.md in the PR branch. If a maintainer created the PR and the original submitter cannot edit it, reply with actual field answers in a comment; a maintainer can transfer them. The bot does not attest for contributors, change PR descriptions, approve a project or automatically merge it. Existing feedback is updated in place after CI or a manual intake recheck. Check `node scripts/intake-feedback.test.cjs` for regression examples.
+
 ## Maintainer operations
 
 - `catalog-validation`: read-only PR validation and offline regression fixtures and mock-API tests of the triage lifecycle.
