@@ -168,7 +168,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Computer Graphics & Animation
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [pyre](https://github.com/Open-Source-Chandigarh/pyre) - C++20 and OpenGL rendering engine with deferred lighting, shadows and screen-space effects.
 
 ## Design Systems & UI
 
