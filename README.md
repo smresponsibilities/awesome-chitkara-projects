@@ -204,7 +204,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Social Impact & Accessibility
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [Clickless](https://github.com/smresponsibilities/clickless) - Keyboard-driven mouse control with screen-grid targeting, pointer movement and configurable shortcuts.
 
 ## Hackathon Winners
 
