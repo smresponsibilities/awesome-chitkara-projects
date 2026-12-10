@@ -185,6 +185,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 ## Campus & Community
 
 - [PractiGen](https://github.com/tanish19078/generateassignment) - Flask web app generating Word lab manuals, offline Packet Tracer network guides and DBMS ER-diagram reports.
+- [ccp](https://github.com/garvittsingla/ccp) - Rust CLI and Tauri app for signing in to the campus Wi-Fi captive portal.
 
 ## Business & Entrepreneurship
 
