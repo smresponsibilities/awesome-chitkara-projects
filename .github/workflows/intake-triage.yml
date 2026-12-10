@@ -3,7 +3,7 @@ name: intake-triage
 on:
   push:
     branches: [main]
-    paths: ['.github/labels.json', '.github/categories.json', '.github/workflows/intake-triage.yml', 'scripts/triage.cjs', 'scripts/catalog-rules.cjs', 'scripts/triage-router.cjs']
+    paths: ['.github/labels.json', '.github/categories.json', '.github/workflows/intake-triage.yml', 'scripts/triage.cjs', 'scripts/intake-feedback.cjs', 'scripts/catalog-rules.cjs', 'scripts/triage-router.cjs']
   issues:
     types: [opened, edited, reopened]
   workflow_run:

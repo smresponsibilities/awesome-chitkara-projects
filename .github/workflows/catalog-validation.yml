@@ -48,6 +48,8 @@ jobs:
         run: node scripts/catalog.test.cjs
       - name: Exercise label and feedback bot with mock GitHub API
         run: node scripts/triage.test.cjs
+      - name: Test prescriptive intake feedback and verified merge diagnostics
+        run: node scripts/intake-feedback.test.cjs
       - name: Replay four real repository metadata snapshots
         run: node scripts/real-repositories.test.cjs
       - name: Ten distinct repository submission scenarios
