@@ -76,6 +76,27 @@ function fixture(){
   await f.invoke("issues",body,"Suggest project: Example Project");
   assert.ok(f.applied.has("status: manual review"));
   console.log("PASS transient API failure does not imply rejection");
+  for(const status of [401,403,429,500,503]){
+    f.setFailure(status);
+    await f.invoke("issues",body,"Suggest project: Example Project");
+    assert.ok(f.applied.has("status: manual review"));
+    assert.ok(!f.applied.has("status: intake complete"));
+    assert.ok(!f.applied.has("status: needs details"));
+    assert.doesNotMatch(f.comments[0].body,/not publicly accessible/);
+    if(status===403||status===429)assert.match(f.comments[0].body,/rate-limited or forbidden/);
+    if(status===401)assert.match(f.comments[0].body,/unauthorized/);
+    assert.equal(f.comments.length,1);
+  }
+  f.setFailure(null);f.setReadmeFailure(429);
+  await f.invoke("issues",body,"Suggest project: Example Project");
+  assert.ok(f.applied.has("status: manual review"));
+  assert.match(f.comments[0].body,/rate-limited or forbidden/);
+  f.setReadmeFailure(null);
+  await f.invoke("issues",body,"Suggest project: Example Project");
+  assert.ok(f.applied.has("status: intake complete"));
+  assert.doesNotMatch(f.comments[0].body,/rate-limited or forbidden/);
+  assert.equal(f.comments.length,1);
+  console.log("PASS rate limits, authorization and transient failures remain manual review; recovery updates one comment");
   f.setFailure(null);f.setReadmeFailure(404);
   await f.invoke("pull_request_target",body,"Add Example Project");
   assert.ok(f.applied.has("submission"));
@@ -137,5 +158,5 @@ function fixture(){
   await h.invoke("pull_request_target",body,"Add Example Project",{mergeable:true},"success");
   assert.doesNotMatch(h.comments[0].body,/PR010/);
   assert.ok(h.applied.has("status: intake complete"));
-  console.log("20 intake integration tests passed");
+  console.log("20 baseline intake integration tests plus 7 API-failure and recovery scenarios passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
