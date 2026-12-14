@@ -77,7 +77,7 @@ Public metadata and README lengths fetched on 2026-12-04 IST. These repositories
 
 ## Ten-scenario regression replay
 
-Ten additional real repository metadata snapshots drive isolated PR and issue-form scenarios. The scenarios include archived and inactive repositories, duplicates, missing evidence, mismatched category, unchecked consent, vague evidence, file URLs and alternate README formats. Form answers are synthetic, never public submissions. Run `node scripts/ten-repository-dry-runs.test.cjs` locally. CI runs the focused suites once; the independent discovery workflow explores broader contributor scenarios. These tests do not establish real application functionality or creator affiliation.
+Ten additional real repository metadata snapshots drive isolated PR and issue-form scenarios. The scenarios include archived and inactive repositories, duplicates, missing evidence, mismatched category, unchecked consent, vague evidence, file URLs and alternate README formats. Form answers are synthetic, never public submissions. Run `node scripts/ten-repository-dry-runs.test.cjs` locally. CI runs the focused suites and a bounded ten-cycle replay; the independent discovery workflow explores broader contributor scenarios. These tests do not establish real application functionality or creator affiliation.
 
 ## Regression isolation and PR feedback
 
@@ -85,11 +85,11 @@ Repository dry runs generate independent catalogs with 0, 1 and 5 entries per ca
 
 ## Stress checks
 
-The former 100-cycle repeated regression job has been retired from CI. Focused validation runs once; the independent discovery audit explores 100 challenge definitions across ten contributor contexts. The old seeded runner remains available for targeted local debugging. Synthetic fixtures never become directory entries. Duplicate suggestions now receive CAT004 against the trusted main README; failed PR validation receives PR009, duplicate form headings INT008, and markup or secondary links in entries CAT009. The bot's labels are advisory, not permission to merge.
+The former 100-cycle regression job remains retired. Catalog CI now runs a bounded ten-cycle replay of seven suites, plus real Git concurrency and branch cleanup safety audits. The independent discovery audit explores 100 challenge definitions across ten contributor contexts. Synthetic fixtures never become directory entries. Duplicate suggestions now receive CAT004 against the trusted main README; failed PR validation receives PR009, duplicate form headings INT008, and markup or secondary links in entries CAT009. The bot's labels are advisory, not permission to merge.
 
 ## Contributor discovery audit
 
-Run `node scripts/discovery-audit.cjs` for 1,000 isolated scenario executions (100 challenge definitions crossed with ten persona/category contexts). The separate contributor-discovery workflow preserves scenarios, outcomes, defects and group totals as an Actions artifact. Ordinary catalog CI runs its focused tests once, not repeated loops. Discovery tests exercise the actual validator and intake/router code with mocked APIs. They do not establish real affiliation, originality, browser usability or live branch deletion. See docs/audits/discovery-method.md.
+Run `node scripts/discovery-audit.cjs` for 1,000 isolated scenario executions (100 challenge definitions crossed with ten persona/category contexts). The separate contributor-discovery workflow preserves scenarios, outcomes, defects and group totals as an Actions artifact. Ordinary catalog CI runs focused tests plus the bounded ten-cycle regression replay. Discovery tests exercise the actual validator and intake/router code with mocked APIs. They do not establish real affiliation, originality, browser usability or live branch deletion. See docs/audits/discovery-method.md.
 
 ## Further discovery rounds
 
@@ -104,3 +104,18 @@ Run `node scripts/discovery-round5.cjs` for 100 new challenge definitions across
 ## Catalog health and editorial review
 
 The `catalog-health` workflow is read-only, runs on a weekly schedule and can be dispatched manually. It checks existing GitHub entries against public repository metadata, reports missing or redirected repositories, archived or inactive projects and access failures, and leaves the decision to maintainers. Non-GitHub entries are listed for manual review. It never opens issues, deletes entries or executes listed code. Review the report in Actions and use the [maintainer checklist](maintainer-review.md). Awesome lint is version-pinned at 2.3.0; the link checker now includes the living troubleshooting and review guides (historical CI artifact links may expire, so old audit reports are not included in that recurring scan).
+
+## CI regression replay and API recovery
+
+Run these additional offline audits from the repository root:
+
+```sh
+node scripts/git-concurrency-audit.cjs /tmp/catalog-concurrency
+node scripts/git-safety-audit.cjs /tmp/catalog-git-safety
+node scripts/regression-repeat.cjs 10
+node scripts/triage.test.cjs
+```
+
+Catalog CI now includes these Git audits and ten seeded cycles. The verified run 49396359613 passed 30/30 concurrency cases, 8/8 cleanup safety cases, ten regression cycles and seven additional API-failure/recovery scenarios. These are fixture results, not live branch or contributor approvals.
+
+HTTP 401 requires integration authorization review; 403/429 requires access or rate-limit review; 500/503 requires retry or manual review. A genuine 404 prompts public-access correction. Temporary failures must not be presented as eligibility rejection or approval. Recovery updates the existing managed feedback comment without duplicating it. The bot never asks contributors for credentials.

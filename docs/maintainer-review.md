@@ -37,3 +37,9 @@ A completed project may be worth keeping despite inactivity; an archived project
 Open the latest catalog-health run in [Actions](https://github.com/smresponsibilities/awesome-chitkara-projects/actions). Review unavailable and redirected links, archived sources, inactivity, unclear licenses and transient errors. Recheck temporary API failures before removing anything. Use the [removal/correction form](https://github.com/smresponsibilities/awesome-chitkara-projects/issues/new?template=remove-entry.yml) for ordinary corrections. For urgent abuse, follow the [security policy](../SECURITY.md).
 
 Keep only categories that serve readers when the list matures. The 41 launch placeholders are intentional and must not be populated with examples or fake entries. Revisit empty or overlapping categories before applying for upstream Awesome inclusion.
+
+## Merge safety and live acceptance
+
+Before merging, verify the exact current head, base and successful catalog-validation, awesome-lint and link-check runs. Configure main branch protection to require pull requests, current required checks and up-to-date branches, and to prevent force pushes and deletion. Verify the actual settings; green checks alone do not enforce them. Do not require a new check until it is operational. Choose reviewer requirements appropriate to the maintainer team. Owner approval remains required; do not merge a catalog submission solely because the bot reports intake complete.
+
+After initial infrastructure changes land, verify main CI and use a separately approved disposable contributor PR to exercise the live trusted intake workflow. Local fixture results do not establish live GitHub delivery, branch deletion or protection behavior.
