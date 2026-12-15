@@ -53,6 +53,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 ## Web Apps
 
 <!-- Awaiting community submissions. Add an eligible project here. -->
+- [RepoCipher - AI](https://github.com/CipherCraftXIshant/RepoCipher-AI) - Automated Software Architecture Reverse-Engineering Platform and Technical Interview Simulator that analyzes GitHub repositories, explains codebase architecture, and helps developers understand system design and technical implementation.
 
 ## Mobile Apps
 
