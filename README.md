@@ -52,7 +52,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Web Apps
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [SM'S DEX](https://github.com/smresponsibilities/smresponsibilities.github.io) - Pokédex-themed developer portfolio built with Astro, featuring nine device designs, project case studies and a coding journal.
 
 ## Mobile Apps
 
