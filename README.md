@@ -52,7 +52,8 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Web Apps
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [Flight Sun Tracker](https://github.com/smresponsibilities/flight-sun-tracker) - Interactive web app that models great-circle flight routes and solar position to estimate which window-seat side receives direct sun.
+
 
 ## Mobile Apps
 
@@ -61,6 +62,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 ## Desktop Apps & Tools
 
 - [OmniScrobbler](https://github.com/smresponsibilities/omniscrobbler) - Browser extension for recording local viewing and reading history and optionally syncing it to media trackers.
+- [DIYPets](https://github.com/smresponsibilities/diypets) - Free Rust desktop-pet app with five built-in animals, a 2D/SVG Pet Creator Studio and optional MCP reactions for Claude Code or Cursor; works without an AI agent.
 
 ## Backend & APIs
 
