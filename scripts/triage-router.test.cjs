@@ -12,6 +12,28 @@ async function check(name,{eventName="workflow_run",payload={workflow_run:run},c
  if(expected&&eventName==="workflow_run"){assert.equal(calls[0].payload.pull_request.number,12);assert.equal(calls[0].payload.validation_conclusion,payload.workflow_run.conclusion);}
  console.log("PASS "+name);
 }
+async function sweep(eventName,payload,{fail=false}={}){
+ const calls=[],fetched=[];
+ const candidates=[
+  {...pr,number:12},
+  {...pr,number:13,state:"closed"},
+  {...pr,number:14,base:{...pr.base,ref:"other"}},
+  {...pr,number:15},
+  {...pr,number:16}
+ ];
+ const github={paginate:async(fn,args)=>fn(args),rest:{pulls:{
+  list:async args=>{assert.equal(args.state,"open");assert.equal(args.base,"main");return [...candidates,{number:12},{number:-1}]},
+  get:async({pull_number})=>{fetched.push(pull_number);if(fail&&pull_number===15)throw Error("transient");return {data:candidates.find(p=>p.number===pull_number)}}
+ }}};
+ const invoke=()=>route({github,context:{repo,eventName,payload},core:{info(){}}},async arg=>calls.push(arg.context));
+ if(fail)await assert.rejects(invoke,/Refresh failed for PRs: 15/);else await invoke();
+ assert.deepEqual(fetched,[12,13,14,15,16]);
+ const refresh=calls.filter(x=>x.eventName==="pull_request_target");
+ assert.deepEqual(refresh.map(x=>x.payload.pull_request.number),fail?[12,16]:[12,15,16]);
+ assert.ok(refresh.every(x=>x.payload.validation_conclusion===undefined),"no stale CI success inherited");
+ assert.equal(calls.filter(x=>x.eventName==="push").length,eventName==="push"?1:0);
+ console.log("PASS batch refresh "+eventName+(fail?" continues on individual error":""));
+}
 (async()=>{
  await check("fresh PR completion routes");
  await check("failed read-only validation still routes",{payload:{workflow_run:{...run,conclusion:"failure"}}});
@@ -25,5 +47,9 @@ async function check(name,{eventName="workflow_run",payload={workflow_run:run},c
  await check("manual PR recovery",{eventName:"workflow_dispatch",payload:{inputs:{pr_number:"12"}}});
  await check("manual label sync still routes",{eventName:"workflow_dispatch",payload:{inputs:{pr_number:""}}});
  await check("issue event still routes",{eventName:"issues",payload:{issue:{number:3}}});
- console.log("12 routing tests passed");
+ await sweep("push",{});
+ await sweep("schedule",{});
+ await sweep("workflow_dispatch",{inputs:{pr_number:"all"}});
+ await sweep("schedule",{},{fail:true});
+ console.log("16 routing tests passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
