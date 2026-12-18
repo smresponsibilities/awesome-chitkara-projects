@@ -60,7 +60,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Desktop Apps & Tools
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [OmniScrobbler](https://github.com/smresponsibilities/omniscrobbler) - Browser extension for recording local viewing and reading history and optionally syncing it to media trackers.
 
 ## Backend & APIs
 
@@ -68,7 +68,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Cloud & DevOps
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [raven](https://github.com/rvnhq/raven) - Self-hosted server monitoring and centralized logging with a Rust agent.
 
 ## AI & Machine Learning
 
@@ -204,7 +204,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Social Impact & Accessibility
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [Clickless](https://github.com/smresponsibilities/clickless) - Keyboard-driven mouse control with screen-grid targeting, pointer movement and configurable shortcuts.
 
 ## Hackathon Winners
 
