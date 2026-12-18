@@ -61,6 +61,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 ## Desktop Apps & Tools
 
 - [OmniScrobbler](https://github.com/smresponsibilities/omniscrobbler) - Browser extension for recording local viewing and reading history and optionally syncing it to media trackers.
+- [DIYPets](https://github.com/smresponsibilities/diypets) - Rust desktop pets with animated sprites, a pixel-art editor and optional agent-driven reactions.
 
 ## Backend & APIs
 
