@@ -51,6 +51,7 @@ module.exports=async function({github,context,core,catalogText}){
   for(const e of diagnostics.errors){
     if(!errors.includes(e.message))errors.push(e.message);
   }
+  if(pr&&pr.mergeable===false)errors.push("PR010: The current branch has merge conflicts with main. Update your branch and resolve conflicts before review.");
   const validation=context.payload.validation_conclusion;
   if(pr&&validation!=="success"){
     if(validation==="failure"&&(!diagnostics.errors.length||diagnostics.status!=="verified"))errors.push("PR009: The read-only catalog validation failed. Open the Checks tab for the exact error and fix it before review.");
@@ -83,6 +84,8 @@ module.exports=async function({github,context,core,catalogText}){
       errors.push(...evidence.errors);warnings.push(...evidence.warnings);exceptions.push(...evidence.exceptions);
     }catch(e){
       if(e.status===404)errors.push("The repository is not publicly accessible. Check the URL and visibility.");
+      else if(e.status===429||e.status===403)warnings.push("Repository metadata lookup was rate-limited or forbidden. Retry later or request maintainer review; access and eligibility remain unverified.");
+      else if(e.status===401)warnings.push("Repository metadata lookup was unauthorized. A maintainer must check the integration; do not provide credentials.");
       else warnings.push("Repository metadata could not be verified automatically. A maintainer must review it.");
     }
   }else if(result.url){exceptions.push("EX006: Non-GitHub repository evidence requires human review because the GitHub API cannot verify this host.")}

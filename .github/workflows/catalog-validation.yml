@@ -58,5 +58,11 @@ jobs:
         run: node scripts/catalog-state.test.cjs
       - name: Test trusted intake event routing
         run: node scripts/triage-router.test.cjs
+      - name: Real Git concurrent contributor dry runs
+        run: node scripts/git-concurrency-audit.cjs "$RUNNER_TEMP/git-concurrency"
+      - name: Real Git branch cleanup and stale writer safety
+        run: node scripts/git-safety-audit.cjs "$RUNNER_TEMP/git-safety"
+      - name: Repeat deterministic regression suites across ten seeds
+        run: node scripts/regression-repeat.cjs 10
       - name: Validate catalog and submission metadata
         run: node scripts/validate-catalog.cjs
