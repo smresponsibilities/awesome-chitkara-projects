@@ -80,7 +80,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Computer Vision
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [Deepfake Detector](https://github.com/Tanish024/Deep) - Samples video frames and visualizes a pretrained detector's scores in a timeline.
 
 ## Natural Language Processing
 
