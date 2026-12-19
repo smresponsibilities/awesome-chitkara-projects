@@ -54,6 +54,8 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 <!-- Awaiting community submissions. Add an eligible project here. -->
 
+- [Flight Sun Tracker](https://github.com/smresponsibilities/flight-sun-tracker) - Interactive web app that models great-circle flight routes and solar position to estimate which window-seat side receives direct sunlight.
+
 ## Mobile Apps
 
 <!-- Awaiting community submissions. Add an eligible project here. -->
