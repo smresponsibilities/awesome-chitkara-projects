@@ -62,6 +62,8 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 - [OmniScrobbler](https://github.com/smresponsibilities/omniscrobbler) - Browser extension for recording local viewing and reading history and optionally syncing it to media trackers.
 
+- [DIYPets](https://github.com/smresponsibilities/diypets) - Rust desktop-pet app with built-in animals, a 2D/SVG pet creator and optional MCP reactions; it works without an AI agent.
+
 ## Backend & APIs
 
 <!-- Awaiting community submissions. Add an eligible project here. -->
