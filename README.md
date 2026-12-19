@@ -52,7 +52,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Web Apps
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [PULSE-SYNC](https://github.com/pranav-pushya/PULSE--SYNC) - Student dashboard with live science and finance feeds and a code-typing game that measures speed and accuracy.
 
 ## Mobile Apps
 
