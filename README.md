@@ -185,6 +185,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 ## Campus & Community
 
 - [PractiGen](https://github.com/tanish19078/generateassignment) - Flask web app generating Word lab manuals, offline Packet Tracer network guides and DBMS ER-diagram reports.
+- [Chitkara University Student Portal Redesign](https://github.com/sehjalsaxena/chitkara-student-portal-redesign) - Unofficial UX prototype for a student portal, with an attendance simulator and mostly fictional demo data.
 
 ## Business & Entrepreneurship
 
