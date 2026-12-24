@@ -52,7 +52,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Web Apps
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [PULSE-SYNC](https://github.com/pranav-pushya/PULSE--SYNC) - Student dashboard with live science and finance feeds and a code-typing game that measures speed and accuracy ([demo](https://pulse-sync-2429.web.app/)). Credit: Pranav Pushya.
 
 ## Mobile Apps
 
@@ -80,7 +80,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Computer Vision
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [Deepfake Detector](https://github.com/Tanish024/Deep) - Samples video frames and visualizes a pretrained detector's scores in a timeline; no formal benchmark is reported.
 
 ## Natural Language Processing
 
