@@ -52,6 +52,8 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Web Apps
 
+- [PULSE-SYNC](https://github.com/pranavpushya/PULSE-SYNC) - Healthcare appointment-scheduling web app by Pranav Pushya, with role-based interfaces, dashboards, and Firebase services. [Demo](https://pulse-sync-2429.web.app/)
+
 <!-- Awaiting community submissions. Add an eligible project here. -->
 
 ## Mobile Apps
