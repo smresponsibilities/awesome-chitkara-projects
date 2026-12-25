@@ -80,7 +80,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Computer Vision
 
-- [Deepfake Detector](https://github.com/ManthanChaudhary-24/Deepfake-Detector) - ResNet-18-based web app for detecting deepfake images and videos, with Flask backend, React frontend, and Docker setup; no formal benchmark stated.
+- [Deepfake Detector](https://github.com/Tanish024/Deep) - Frame-by-frame video authenticity analysis with timeline visualisation, FastAPI backend and React frontend; no formal benchmark stated.
 
 <!-- Awaiting community submissions. Add an eligible project here. -->
 
