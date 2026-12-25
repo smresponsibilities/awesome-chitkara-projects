@@ -112,7 +112,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Dev Tools & Libraries
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [lq](https://github.com/bakayu/lq) - Terminal tool for generating .gitignore and LICENSE files from configurable template providers.
 
 ## Open Source & Tooling
 
