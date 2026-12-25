@@ -80,6 +80,8 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Computer Vision
 
+- [Deepfake Detector](https://github.com/Tanish024/Deep) - Frame-by-frame video authenticity analysis with timeline visualisation, FastAPI backend and React frontend; no formal benchmark stated.
+
 <!-- Awaiting community submissions. Add an eligible project here. -->
 
 ## Natural Language Processing
