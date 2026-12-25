@@ -112,7 +112,7 @@ Discover useful projects from the Punjab and Himachal Pradesh campuses, with sou
 
 ## Dev Tools & Libraries
 
-<!-- Awaiting community submissions. Add an eligible project here. -->
+- [gitx](https://github.com/gitxtui/gitx) - Go terminal interface for learning and performing Git operations.
 
 ## Open Source & Tooling
 
